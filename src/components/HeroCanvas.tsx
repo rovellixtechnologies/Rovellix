@@ -9,7 +9,12 @@ export function HeroCanvas() {
     if (!mount) return;
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(60, mount.clientWidth / mount.clientHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(
+      60,
+      mount.clientWidth / mount.clientHeight,
+      0.1,
+      100,
+    );
     camera.position.z = 6;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -19,11 +24,20 @@ export function HeroCanvas() {
 
     // Wireframe icosahedron core
     const geo = new THREE.IcosahedronGeometry(1.8, 2);
-    const mat = new THREE.MeshBasicMaterial({ color: 0x2563eb, wireframe: true, transparent: true, opacity: 0.55 });
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0x2563eb,
+      wireframe: true,
+      transparent: true,
+      opacity: 0.55,
+    });
     const mesh = new THREE.Mesh(geo, mat);
     scene.add(mesh);
 
-    const innerMat = new THREE.MeshBasicMaterial({ color: 0x0a1f44, transparent: true, opacity: 0.6 });
+    const innerMat = new THREE.MeshBasicMaterial({
+      color: 0x0a1f44,
+      transparent: true,
+      opacity: 0.6,
+    });
     const inner = new THREE.Mesh(new THREE.IcosahedronGeometry(1.4, 1), innerMat);
     scene.add(inner);
 
@@ -40,14 +54,19 @@ export function HeroCanvas() {
     }
     const pGeo = new THREE.BufferGeometry();
     pGeo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-    const pMat = new THREE.PointsMaterial({ color: 0xf8fafc, size: 0.025, transparent: true, opacity: 0.75 });
+    const pMat = new THREE.PointsMaterial({
+      color: 0xf8fafc,
+      size: 0.025,
+      transparent: true,
+      opacity: 0.75,
+    });
     const points = new THREE.Points(pGeo, pMat);
     scene.add(points);
 
     // Rings
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(2.6, 0.006, 16, 200),
-      new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.7 })
+      new THREE.MeshBasicMaterial({ color: 0x60a5fa, transparent: true, opacity: 0.7 }),
     );
     ring.rotation.x = Math.PI / 2.2;
     scene.add(ring);
