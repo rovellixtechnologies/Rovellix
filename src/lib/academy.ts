@@ -3,6 +3,7 @@ export type AcademyLevel = "Beginner" | "Intermediate" | "Professional";
 export type AcademyCourse = {
   title: string;
   slug: string;
+  department?: "ECE" | "AGRI";
   weeks: string;
   summary: string;
   outcomes: string[];
@@ -13,6 +14,254 @@ export type AcademyCourse = {
 };
 
 export const academyCourses: AcademyCourse[] = [
+  {
+    title: "Embedded Systems Development",
+    slug: "embedded-systems-development",
+    department: "ECE",
+    weeks: "8 weeks",
+    summary:
+      "For ECE students who want to design, program, test, and deploy microcontroller-based embedded products.",
+    outcomes: [
+      "Microcontroller programming with sensors and actuators",
+      "Embedded C/C++ fundamentals and debugging workflows",
+      "Peripheral interfaces including UART, SPI, I2C, ADC, and PWM",
+      "Mini project development with documentation and testing",
+    ],
+    levels: [
+      {
+        level: "Beginner",
+        description:
+          "Start with electronics basics, microcontroller setup, GPIO, sensors, and simple control programs.",
+      },
+      {
+        level: "Intermediate",
+        description:
+          "Build interrupt-driven firmware, work with communication protocols, and integrate multiple hardware modules.",
+      },
+      {
+        level: "Professional",
+        description:
+          "Create a product-style embedded prototype with testing, hardware documentation, and deployment-ready code.",
+      },
+    ],
+  },
+  {
+    title: "Internet of Things (IoT)",
+    slug: "internet-of-things-iot",
+    department: "ECE",
+    weeks: "8 weeks",
+    summary:
+      "For ECE students building connected devices, sensor networks, dashboards, and real-time monitoring systems.",
+    outcomes: [
+      "IoT architecture from device to cloud",
+      "Sensor data acquisition and wireless communication",
+      "Cloud dashboards and alerts",
+      "Secure device connectivity and practical deployment",
+    ],
+    levels: [
+      {
+        level: "Beginner",
+        description:
+          "Learn IoT fundamentals with sensors, boards, connectivity, and basic data visualization.",
+      },
+      {
+        level: "Intermediate",
+        description:
+          "Build connected prototypes using MQTT/HTTP, cloud storage, dashboards, and automation triggers.",
+      },
+      {
+        level: "Professional",
+        description:
+          "Design a complete IoT solution with reliability, security basics, analytics, and deployment planning.",
+      },
+    ],
+  },
+  {
+    title: "PCB Design & Embedded Hardware",
+    slug: "pcb-design-embedded-hardware",
+    department: "ECE",
+    weeks: "8 weeks",
+    summary:
+      "For ECE students who want practical PCB layout, schematic design, component selection, and hardware prototyping skills.",
+    outcomes: [
+      "Schematic capture and PCB layout workflow",
+      "Component selection and datasheet reading",
+      "Power, signal, and grounding design basics",
+      "Prototype review, fabrication readiness, and testing",
+    ],
+    levels: [
+      {
+        level: "Beginner",
+        description:
+          "Understand electronic components, circuit blocks, schematic design, and basic board layout practices.",
+      },
+      {
+        level: "Intermediate",
+        description:
+          "Create multi-module PCB designs with power planning, connectors, routing rules, and manufacturable layouts.",
+      },
+      {
+        level: "Professional",
+        description:
+          "Prepare a fabrication-ready embedded hardware board with design checks, BOM, and validation workflow.",
+      },
+    ],
+  },
+  {
+    title: "Robotics & Industrial Automation",
+    slug: "robotics-industrial-automation",
+    department: "ECE",
+    weeks: "10 weeks",
+    summary:
+      "For ECE students learning robotics control, automation logic, motors, sensors, and industrial system thinking.",
+    outcomes: [
+      "Robotics fundamentals with motors, drivers, and sensors",
+      "Automation logic and control-system basics",
+      "PLC/relay concepts and embedded control workflows",
+      "Industrial prototype building and troubleshooting",
+    ],
+    levels: [
+      {
+        level: "Beginner",
+        description:
+          "Start with robot motion, sensors, motor control, and simple automation sequences.",
+      },
+      {
+        level: "Intermediate",
+        description:
+          "Build robotic and automation prototypes using control logic, feedback, and safety-aware wiring practices.",
+      },
+      {
+        level: "Professional",
+        description:
+          "Develop an industrial-style automation project with structured logic, testing, and operational documentation.",
+      },
+    ],
+  },
+  {
+    title: "Smart Agriculture & Precision Farming",
+    slug: "smart-agriculture-precision-farming",
+    department: "AGRI",
+    weeks: "8 weeks",
+    summary:
+      "For Agricultural Engineering students applying sensors, data, and automation to modern farm decision-making.",
+    outcomes: [
+      "Precision farming concepts and field data strategy",
+      "Soil, weather, water, and crop monitoring workflows",
+      "Decision dashboards for farm operations",
+      "Smart irrigation and resource optimization concepts",
+    ],
+    levels: [
+      {
+        level: "Beginner",
+        description:
+          "Learn the foundations of precision farming, field variables, and smart agriculture use cases.",
+      },
+      {
+        level: "Intermediate",
+        description:
+          "Design monitoring workflows for soil, water, crop health, and farm productivity insights.",
+      },
+      {
+        level: "Professional",
+        description:
+          "Create a complete smart-farm proposal with data flow, implementation planning, and measurable outcomes.",
+      },
+    ],
+  },
+  {
+    title: "IoT for Agriculture",
+    slug: "iot-for-agriculture",
+    department: "AGRI",
+    weeks: "8 weeks",
+    summary:
+      "For Agricultural Engineering students building farm monitoring systems with sensors, wireless networks, and dashboards.",
+    outcomes: [
+      "Agriculture sensor selection and calibration basics",
+      "Farm IoT network architecture",
+      "Irrigation, weather, and soil monitoring prototypes",
+      "Data visualization and alert workflows",
+    ],
+    levels: [
+      {
+        level: "Beginner",
+        description:
+          "Understand agriculture IoT basics with soil moisture, temperature, humidity, and water-level sensors.",
+      },
+      {
+        level: "Intermediate",
+        description:
+          "Build connected farm monitoring prototypes with wireless communication and dashboard reporting.",
+      },
+      {
+        level: "Professional",
+        description:
+          "Plan a deployable agriculture IoT system with power, enclosure, data reliability, and maintenance strategy.",
+      },
+    ],
+  },
+  {
+    title: "Drone Technology for Agriculture",
+    slug: "drone-technology-for-agriculture",
+    department: "AGRI",
+    weeks: "8 weeks",
+    summary:
+      "For Agricultural Engineering students using drone technology for mapping, crop monitoring, spraying, and farm analytics.",
+    outcomes: [
+      "Drone components, safety, and mission planning",
+      "Aerial mapping and crop observation workflows",
+      "Agriculture spraying and monitoring use cases",
+      "Farm analytics from drone-collected data",
+    ],
+    levels: [
+      {
+        level: "Beginner",
+        description:
+          "Learn drone fundamentals, agriculture applications, flight safety, and basic mission planning.",
+      },
+      {
+        level: "Intermediate",
+        description:
+          "Work with mapping workflows, crop observation data, and field-use planning for agriculture operations.",
+      },
+      {
+        level: "Professional",
+        description:
+          "Design a drone-enabled agriculture project with survey planning, data interpretation, and operational reporting.",
+      },
+    ],
+  },
+  {
+    title: "AutoCAD in Agricultural Engineering",
+    slug: "autocad-in-agricultural-engineering",
+    department: "AGRI",
+    weeks: "6 weeks",
+    summary:
+      "For Agricultural Engineering students creating professional CAD drawings for farm structures, irrigation, layouts, and equipment concepts.",
+    outcomes: [
+      "2D drafting fundamentals for agricultural engineering",
+      "Farm layout, irrigation, and structure drawings",
+      "Dimensioning, annotation, layers, and plotting",
+      "Project-ready CAD documentation",
+    ],
+    levels: [
+      {
+        level: "Beginner",
+        description:
+          "Start with AutoCAD tools, drawing setup, layers, dimensions, and clean drafting habits.",
+      },
+      {
+        level: "Intermediate",
+        description:
+          "Create agricultural layouts, irrigation plans, and structure drawings with professional annotation.",
+      },
+      {
+        level: "Professional",
+        description:
+          "Prepare complete CAD sheets for an agricultural engineering project with plotting and documentation standards.",
+      },
+    ],
+  },
   {
     title: "Programming Foundations",
     slug: "programming-foundations",
@@ -128,5 +377,22 @@ export const academyCourses: AcademyCourse[] = [
           "Create actionable data products and reporting systems for business impact.",
       },
     ],
+  },
+];
+
+export const departmentCourseGroups = [
+  {
+    department: "Electronics & Communication Engineering",
+    shortName: "ECE",
+    description:
+      "Hardware, embedded systems, connected devices, PCB design, robotics, and industrial automation courses for ECE students.",
+    courses: academyCourses.filter((course) => course.department === "ECE"),
+  },
+  {
+    department: "Agricultural Engineering",
+    shortName: "AGRI",
+    description:
+      "Smart agriculture, farm IoT, drone technology, precision farming, and AutoCAD courses for Agricultural Engineering students.",
+    courses: academyCourses.filter((course) => course.department === "AGRI"),
   },
 ];

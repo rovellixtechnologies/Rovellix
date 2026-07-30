@@ -6,6 +6,7 @@ import founderImg from "@/assets/founder.jpg";
 import cofounderImg from "@/assets/cofounder.jpg";
 import {
   ArrowRight,
+  BookOpenCheck,
   GraduationCap,
   Briefcase,
   Mail,
@@ -15,8 +16,11 @@ import {
   Twitter,
   Github,
   CheckCircle2,
+  Monitor,
+  Moon,
+  Sun,
 } from "lucide-react";
-import { academyCourses } from "@/lib/academy";
+import { academyCourses, departmentCourseGroups } from "@/lib/academy";
 import { makeGmailComposeLink } from "@/lib/email";
 import { sections, slugify } from "@/lib/sections";
 import { CapsuleCarousel } from "@/components/CapsuleCarousel";
@@ -49,6 +53,7 @@ export const Route = createFileRoute("/")({
 const nav = [
   { label: "Solutions", href: "#solutions" },
   { label: "Academy", href: "#academy" },
+  { label: "Departments", href: "#department-courses" },
   { label: "Internship", href: "#internship" },
   { label: "Careers", href: "#careers" },
   { label: "Leadership", href: "#leadership" },
@@ -66,12 +71,24 @@ const stats = [
   { k: "Started Up", v: "Status" },
 ];
 
+const coreAcademyCourses = academyCourses.filter((course) => !course.department);
+
+const themeOptions = [
+  { value: "light", label: "Light", icon: Sun },
+  { value: "dark", label: "Dark", icon: Moon },
+  { value: "system", label: "System", icon: Monitor },
+] as const;
+
+type ThemeMode = (typeof themeOptions)[number]["value"];
+
 function Home() {
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+      <ThemeSwitcher />
+
       {/* NAV */}
       <header className="fixed top-0 inset-x-0 z-50">
-        <div className="mx-auto mt-4 max-w-7xl px-4">
+        <div className="mx-auto mt-4 max-w-7xl px-4 pr-20 sm:pr-24">
           <nav className="glass bg-white/6 backdrop-blur-3xl border-white/15 shadow-[0_22px_90px_-40px_rgba(0,0,0,0.75)] flex items-center justify-between rounded-2xl px-4 py-3 md:px-6">
             <a href="#top" className="flex items-center gap-2">
               <img src={logoAsset} alt="Rovellix" className="h-8 w-8 rounded-md bg-white p-1" />
@@ -79,7 +96,7 @@ function Home() {
                 Rovellix<span className="text-primary">.</span>
               </span>
             </a>
-            <ul className="hidden items-center gap-7 md:flex">
+            <ul className="hidden items-center gap-4 lg:gap-7 md:flex">
               {nav.map((n) => (
                 <li key={n.href}>
                   <a
@@ -214,7 +231,8 @@ function Home() {
             {sections.map((section) => (
               <Link
                 key={section.title}
-                to={`/solutions/${slugify(section.title)}`}
+                to="/solutions/$slug"
+                params={{ slug: slugify(section.title) }}
                 className="glass tilt-card group flex w-full flex-col items-start rounded-2xl p-6 text-left transition hover:-translate-y-1"
               >
                 <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/30">
@@ -239,11 +257,12 @@ function Home() {
             title="Elite tech education, engineered for outcomes."
             subtitle="Cohort-based programs taught by working engineers. Build production projects, not toy demos."
           />
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-            {academyCourses.map((course) => (
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {coreAcademyCourses.map((course) => (
               <Link
                 key={course.slug}
-                to={`/academy/${course.slug}`}
+                to="/academy/$slug"
+                params={{ slug: course.slug }}
                 className="glass tilt-card rounded-2xl p-6 transition hover:-translate-y-1"
               >
                 <GraduationCap className="mb-5 h-8 w-8 text-primary" />
@@ -254,6 +273,64 @@ function Home() {
                   <span className="text-primary">View track →</span>
                 </div>
               </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* DEPARTMENT COURSES */}
+      <section id="department-courses" className="relative py-24">
+        <div className="mx-auto max-w-7xl px-6">
+          <SectionHeader
+            eyebrow="Department Courses"
+            title="Focused courses for ECE and Agricultural Engineering."
+            subtitle="Choose the course that matches your department path, then open the details view for outcomes, levels, and enrollment."
+          />
+          <div className="mt-14 grid gap-8 xl:grid-cols-2">
+            {departmentCourseGroups.map((group) => (
+              <div key={group.shortName} className="glass rounded-3xl p-5 sm:p-7">
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                  <div>
+                    <div className="text-xs uppercase tracking-[0.28em] text-primary">
+                      For {group.shortName}
+                    </div>
+                    <h3 className="mt-3 text-2xl font-semibold text-soft">{group.department}</h3>
+                    <p className="mt-3 max-w-xl text-sm leading-6 text-mist/78">
+                      {group.description}
+                    </p>
+                  </div>
+                  <div className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/12 text-primary ring-1 ring-primary/25">
+                    <BookOpenCheck className="h-6 w-6" />
+                  </div>
+                </div>
+
+                <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                  {group.courses.map((course, index) => (
+                    <Link
+                      key={course.slug}
+                      to="/academy/$slug"
+                      params={{ slug: course.slug }}
+                      className="department-course-card group relative min-h-48 rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:-translate-y-1"
+                    >
+                      <div className="flex items-center justify-between gap-3">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-primary/12 text-sm font-semibold text-primary ring-1 ring-primary/20">
+                          {index + 1}
+                        </span>
+                        <span className="text-xs font-medium uppercase tracking-[0.2em] text-mist/65">
+                          {course.weeks}
+                        </span>
+                      </div>
+                      <h4 className="mt-5 text-lg font-semibold leading-snug text-soft">
+                        {course.title}
+                      </h4>
+                      <p className="mt-3 text-sm leading-6 text-mist/72">{course.summary}</p>
+                      <div className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                        Details view <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </div>
@@ -348,7 +425,7 @@ function Home() {
             title="Founders behind the ecosystem."
             subtitle="Engineers and operators building Rovellix for the next decade of technology."
           />
-          <div className="mt-14 grid gap-8 md:grid-cols-2">
+          <div className="mt-14 grid gap-8 lg:grid-cols-2">
             {[
               {
                 img: founderImg,
@@ -371,21 +448,22 @@ function Home() {
             ].map((p: any) => (
               <article
                 key={`${p.firstName}-${p.lastName}`}
-                className="glass tilt-card group relative overflow-hidden rounded-3xl p-6"
+                className="founder-card glass group relative rounded-3xl p-5 sm:p-6"
               >
                 <div className="grid gap-6 sm:grid-cols-[220px_1fr] sm:items-center">
-                  <div className="relative overflow-hidden rounded-2xl">
+                  <div className="founder-portrait-stage relative min-h-72 rounded-2xl">
+                    <div className="founder-portrait-shadow" />
                     <img
                       src={p.img}
-                      alt={`${p.name}, ${p.role} at Rovellix Technologies`}
+                      alt={`${p.firstName} ${p.lastName}, ${p.role} at Rovellix Technologies`}
                       width={768}
                       height={960}
                       loading="lazy"
-                      className="h-64 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="founder-portrait h-72 w-full object-cover"
                     />
-                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/70 via-transparent" />
+                    <div className="pointer-events-none absolute inset-x-5 bottom-4 h-16 rounded-full bg-primary/20 blur-2xl" />
                   </div>
-                  <div>
+                  <div className="relative z-10">
                     <div className="text-xs uppercase tracking-[0.25em] text-primary">{p.role}</div>
                     <h3 className="mt-2 font-display text-4xl text-soft">{p.firstName}</h3>
                     <div className="mt-1 text-2xl font-medium text-mist/80">{p.lastName}</div>
@@ -488,6 +566,57 @@ function Home() {
           </div>
         </div>
       </footer>
+    </div>
+  );
+}
+
+function ThemeSwitcher() {
+  const [theme, setTheme] = React.useState<ThemeMode>("system");
+
+  React.useEffect(() => {
+    const stored = window.localStorage.getItem("rovellix-theme") as ThemeMode | null;
+    if (stored === "light" || stored === "dark" || stored === "system") {
+      setTheme(stored);
+    }
+  }, []);
+
+  React.useEffect(() => {
+    const media = window.matchMedia("(prefers-color-scheme: dark)");
+
+    const applyTheme = () => {
+      const resolvedTheme = theme === "system" ? (media.matches ? "dark" : "light") : theme;
+      document.documentElement.classList.toggle("dark", resolvedTheme === "dark");
+      document.documentElement.classList.toggle("light", resolvedTheme === "light");
+      document.documentElement.style.colorScheme = resolvedTheme;
+    };
+
+    window.localStorage.setItem("rovellix-theme", theme);
+    applyTheme();
+    media.addEventListener("change", applyTheme);
+
+    return () => media.removeEventListener("change", applyTheme);
+  }, [theme]);
+
+  return (
+    <div className="theme-switcher fixed right-4 top-4 z-[70]">
+      {themeOptions.map((option) => {
+        const Icon = option.icon;
+        const isActive = theme === option.value;
+
+        return (
+          <button
+            key={option.value}
+            type="button"
+            onClick={() => setTheme(option.value)}
+            className="theme-switcher-button"
+            aria-pressed={isActive}
+            aria-label={`Use ${option.label.toLowerCase()} theme`}
+            title={`${option.label} theme`}
+          >
+            <Icon className="h-4 w-4" />
+          </button>
+        );
+      })}
     </div>
   );
 }
