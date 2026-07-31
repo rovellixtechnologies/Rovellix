@@ -310,8 +310,7 @@ export const academyCourses: AcademyCourse[] = [
       },
       {
         level: "Intermediate",
-        description:
-          "Build server-side APIs, databases, and advanced client-server integration.",
+        description: "Build server-side APIs, databases, and advanced client-server integration.",
       },
       {
         level: "Professional",
@@ -334,8 +333,7 @@ export const academyCourses: AcademyCourse[] = [
     levels: [
       {
         level: "Beginner",
-        description:
-          "Understand core ML concepts, data pipelines, and simple predictive models.",
+        description: "Understand core ML concepts, data pipelines, and simple predictive models.",
       },
       {
         level: "Intermediate",
@@ -344,8 +342,7 @@ export const academyCourses: AcademyCourse[] = [
       },
       {
         level: "Professional",
-        description:
-          "Design AI systems for real-world products with robustness and user trust.",
+        description: "Design AI systems for real-world products with robustness and user trust.",
       },
     ],
   },
@@ -363,18 +360,15 @@ export const academyCourses: AcademyCourse[] = [
     levels: [
       {
         level: "Beginner",
-        description:
-          "Collect, clean, and visualize data using modern tools and techniques.",
+        description: "Collect, clean, and visualize data using modern tools and techniques.",
       },
       {
         level: "Intermediate",
-        description:
-          "Build analytical workflows, dashboards, and performance metrics for teams.",
+        description: "Build analytical workflows, dashboards, and performance metrics for teams.",
       },
       {
         level: "Professional",
-        description:
-          "Create actionable data products and reporting systems for business impact.",
+        description: "Create actionable data products and reporting systems for business impact.",
       },
     ],
   },

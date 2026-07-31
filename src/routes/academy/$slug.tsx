@@ -32,7 +32,10 @@ function AcademyCoursePage() {
   return (
     <div className="min-h-screen bg-background text-foreground py-20">
       <div className="mx-auto max-w-5xl px-6">
-        <a href="/" className="mb-6 inline-flex items-center gap-2 text-sm text-mist hover:text-primary">
+        <a
+          href="/"
+          className="mb-6 inline-flex items-center gap-2 text-sm text-mist hover:text-primary"
+        >
           ← Back to home
         </a>
         <div className="glass rounded-3xl p-10">
@@ -70,7 +73,7 @@ function AcademyCoursePage() {
                           </div>
                           <a
                             href={makeGmailComposeLink(
-                              `Rovellix enrollment: ${course.title} - ${level.level}`
+                              `Rovellix enrollment: ${course.title} - ${level.level}`,
                             )}
                             target="_blank"
                             rel="noreferrer"
@@ -97,7 +100,9 @@ function AcademyCoursePage() {
                 </div>
                 <div>
                   <div className="text-xs uppercase tracking-[0.25em] text-mist">Next step</div>
-                  <div className="mt-2 text-foreground">Open a Gmail compose window with your preferred level.</div>
+                  <div className="mt-2 text-foreground">
+                    Open a Gmail compose window with your preferred level.
+                  </div>
                 </div>
               </div>
             </aside>

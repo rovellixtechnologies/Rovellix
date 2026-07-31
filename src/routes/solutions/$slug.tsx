@@ -18,7 +18,10 @@ function SolutionPage() {
         <div className="max-w-md text-center">
           <h2 className="text-2xl font-semibold">Section not found</h2>
           <p className="mt-2 text-mist">We couldn't find that section.</p>
-          <a href="/" className="btn-electric mt-6 inline-flex items-center gap-2 rounded-xl px-4 py-2">
+          <a
+            href="/"
+            className="btn-electric mt-6 inline-flex items-center gap-2 rounded-xl px-4 py-2"
+          >
             Go home
           </a>
         </div>
@@ -47,8 +50,8 @@ function SolutionPage() {
             <p>{section.detail}</p>
             <h3 className="mt-4 text-lg font-medium">How we work</h3>
             <p>
-              We typically start with discovery, then design, implementation and handoff. We
-              provide project planning, milestones, and a dedicated engineering team as needed.
+              We typically start with discovery, then design, implementation and handoff. We provide
+              project planning, milestones, and a dedicated engineering team as needed.
             </p>
             <h3 className="mt-4 text-lg font-medium">Booking</h3>
             <p>

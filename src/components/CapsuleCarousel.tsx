@@ -118,7 +118,7 @@ export function CapsuleCarousel() {
 
         for (let i = 1; i <= segmentCount; i += 1) {
           const x = left + ((right - left) / segmentCount) * i;
-          const shift = ((lane + i) % 3 - 1) * 0.18;
+          const shift = (((lane + i) % 3) - 1) * 0.18;
           const previous = path[path.length - 1];
           if (i % 2 === 0) {
             path.push(new THREE.Vector3(previous.x + 0.42, baseY + shift, 0));
@@ -172,7 +172,7 @@ export function CapsuleCarousel() {
       pulses.forEach((pulse) => {
         pulse.progress = (pulse.progress + pulse.speed) % 1;
         placePulse(pulse);
-        pulse.mesh.scale.setScalar(1 + Math.sin((pulse.progress * Math.PI * 2) + 0.8) * 0.22);
+        pulse.mesh.scale.setScalar(1 + Math.sin(pulse.progress * Math.PI * 2 + 0.8) * 0.22);
       });
 
       circuit.position.x = Math.sin(performance.now() * 0.00035) * 0.08;
@@ -217,7 +217,10 @@ export function CapsuleCarousel() {
       className="relative max-w-none px-0"
       style={{ width: "100vw", left: "50%", marginLeft: "-50vw" }}
     >
-      <div ref={mountRef} className="absolute inset-0 -z-10 h-32 w-full overflow-hidden rounded-2xl opacity-90" />
+      <div
+        ref={mountRef}
+        className="absolute inset-0 -z-10 h-32 w-full overflow-hidden rounded-2xl opacity-90"
+      />
 
       <div className="capsule-carousel relative overflow-hidden">
         <div className="capsule-inner">

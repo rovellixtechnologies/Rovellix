@@ -81,6 +81,35 @@ const themeOptions = [
 
 type ThemeMode = (typeof themeOptions)[number]["value"];
 
+const founderData: Array<{
+  img: string;
+  firstName: string;
+  lastName: string;
+  role: string;
+  bio: string;
+  linkedin: string;
+  email: string;
+}> = [
+  {
+    img: founderImg,
+    firstName: "RAJA",
+    lastName: "PALANIVEL",
+    role: "Founder",
+    bio: "Engineer, Leader and Educator, Leads the Rovellix Academy and Internship Program. Manages the workflow & roadmap of the company for the next decade of growth and impact.",
+    linkedin: "https://www.linkedin.com/in/raja-p-4ba0b2291",
+    email: "rajapalanivel1126@gmail.com",
+  },
+  {
+    img: cofounderImg,
+    firstName: "SUKRAN",
+    lastName: "DHANASEKARAN",
+    role: "Co-Founder & CEO",
+    bio: "Lead Engineer and Product Designer. Oversees the design, development and delivery of Rovellix Solutions. Manages the business, operations and client relationships of the company.",
+    linkedin: "https://www.linkedin.com/in/sukran-d-779612291",
+    email: "sukran122005@gmail.com",
+  },
+];
+
 function Home() {
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
@@ -227,7 +256,7 @@ function Home() {
             title="Software that moves at the pace of your ambition."
             subtitle="From concept to scale — we design, build and operate the platforms behind modern businesses."
           />
-            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {sections.map((section) => (
               <Link
                 key={section.title}
@@ -325,7 +354,8 @@ function Home() {
                       </h4>
                       <p className="mt-3 text-sm leading-6 text-mist/72">{course.summary}</p>
                       <div className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                        Details view <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                        Details view{" "}
+                        <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                       </div>
                     </Link>
                   ))}
@@ -426,26 +456,7 @@ function Home() {
             subtitle="Engineers and operators building Rovellix for the next decade of technology."
           />
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
-            {[
-              {
-                img: founderImg,
-                firstName: "RAJA",
-                lastName: "PALANIVEL",
-                role: "Founder",
-                bio: "Engineer, Leader and Educator, Leads the Rovellix Academy and Internship Program. Manages the workflow & roadmap of the company for the next decade of growth and impact.",
-                linkedin: "https://www.linkedin.com/in/raja-p-4ba0b2291",
-                email: "rajapalanivel1126@gmail.com",
-              },
-              {
-                img: cofounderImg,
-                firstName: "SUKRAN",
-                lastName: "DHANASEKARAN",
-                role: "Co-Founder & CEO",
-                bio: "Lead Engineer and Product Designer. Oversees the design, development and delivery of Rovellix Solutions. Manages the business, operations and client relationships of the company.",
-                linkedin: "https://www.linkedin.com/in/sukran-d-779612291",
-                email: "sukran122005@gmail.com",
-              },
-            ].map((p: any) => (
+            {founderData.map((p) => (
               <article
                 key={`${p.firstName}-${p.lastName}`}
                 className="founder-card glass group relative rounded-3xl p-5 sm:p-6"
@@ -480,7 +491,9 @@ function Home() {
                         <Linkedin className="h-4 w-4" />
                       </a>
                       <a
-                        href={makeGmailComposeLink(`Rovellix leadership inquiry: ${p.firstName} ${p.lastName}`)}
+                        href={makeGmailComposeLink(
+                          `Rovellix leadership inquiry: ${p.firstName} ${p.lastName}`,
+                        )}
                         target="_blank"
                         rel="noreferrer"
                         aria-label={`Email ${p.firstName} ${p.lastName}`}
@@ -507,7 +520,9 @@ function Home() {
                 Let's build something <span className="text-gradient">extraordinary.</span>
               </h2>
               <p className="mt-5 max-w-lg text-mist/80">
-                All communications are temporarily handled through Gmail only. Use the button below to open a prefilled compose message for booking, academy enrollment, or project inquiry.
+                All communications are temporarily handled through Gmail only. Use the button below
+                to open a prefilled compose message for booking, academy enrollment, or project
+                inquiry.
               </p>
               <a
                 href={makeGmailComposeLink("Rovellix inquiry")}
@@ -532,10 +547,12 @@ function Home() {
               <div className="text-sm text-mist/80">
                 <p className="text-xs uppercase tracking-[0.3em] text-primary">Gmail Only</p>
                 <p className="mt-4">
-                  We are now temporarily handling all contact, booking, and enrollment inquiries through Gmail compose links only.
+                  We are now temporarily handling all contact, booking, and enrollment inquiries
+                  through Gmail compose links only.
                 </p>
                 <p className="mt-4">
-                  Click the button and send your request with the project details, timelines, and budget range.
+                  Click the button and send your request with the project details, timelines, and
+                  budget range.
                 </p>
               </div>
             </div>
