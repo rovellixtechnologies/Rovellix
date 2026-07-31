@@ -1,15 +1,19 @@
 import path from 'path';
-import { fileURLToPath } from 'url';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
+import { pathToFileURL } from 'url';
 
 let serverModule;
 async function getServer() {
   if (serverModule) return serverModule;
-  // Import the built SSR server produced by Vite: dist/server/server.js
-  // Use a relative path so it resolves from the deployed build output.
-  serverModule = await import('../dist/server/server.js');
-  return serverModule.default ?? serverModule;
+  try {
+    // Resolve the built SSR server location from the project root.
+    const serverPath = path.resolve(process.cwd(), 'dist', 'server', 'server.js');
+    const serverUrl = pathToFileURL(serverPath).href;
+    serverModule = await import(serverUrl);
+    return serverModule.default ?? serverModule;
+  } catch (err) {
+    console.error('Error importing SSR server build:', err);
+    throw err;
+  }
 }
 
 function nodeReqToRequest(req) {
@@ -25,11 +29,6 @@ function nodeReqToRequest(req) {
   }
 
   const init = { method: req.method, headers };
-  if (req.method !== 'GET' && req.method !== 'HEAD') {
-    // collect body
-    init.body = null;
-  }
-
   return new Request(url.toString(), init);
 }
 
@@ -39,9 +38,18 @@ function streamBodyToRequest(req, request) {
     const chunks = [];
     req.on('data', (c) => chunks.push(c));
     req.on('end', () => {
-      const body = Buffer.concat(chunks);
-      const r = new Request(request, { body });
-      resolve(r);
+      try {
+        const body = Buffer.concat(chunks);
+        // Recreate Request with the collected body
+        const r = new Request(request.url, {
+          method: request.method,
+          headers: request.headers,
+          body,
+        });
+        resolve(r);
+      } catch (err) {
+        reject(err);
+      }
     });
     req.on('error', reject);
   });
@@ -52,6 +60,10 @@ export default async function handler(req, res) {
     const server = await getServer();
     let request = nodeReqToRequest(req);
     request = await streamBodyToRequest(req, request);
+
+    if (!server || typeof server.fetch !== 'function') {
+      throw new Error('SSR server entry does not export `fetch`');
+    }
 
     const response = await server.fetch(request, {}, {});
 
@@ -64,8 +76,9 @@ export default async function handler(req, res) {
     const buf = Buffer.from(await response.arrayBuffer());
     res.end(buf);
   } catch (err) {
-    console.error('SSR function error:', err);
+    console.error('SSR function error:', err && err.stack ? err.stack : err);
     res.statusCode = 500;
-    res.end('Internal Server Error');
+    res.setHeader('content-type', 'text/plain; charset=utf-8');
+    res.end('Internal Server Error - SSR failed. Check function logs.');
   }
 }
