@@ -8,6 +8,12 @@
     }
   ],
   "routes": [
-    { "src": "/(.*)", "dest": "/index.html" }
-  ]
+    { "src": "^/api/.*$", "dest": "/api/$1" },
+    { "src": "/(.*)", "dest": "/api/ssr" }
+  ],
+  "functions": {
+    "api/ssr.mjs": {
+      "runtime": "nodejs18.x"
+    }
+  }
 }
