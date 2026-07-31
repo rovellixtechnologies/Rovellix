@@ -1,7 +1,18 @@
 {
   "version": 2,
+  "builds": [
+    {
+      "src": "package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist/client"
+      }
+    }
+  ],
   "routes": [
-    { "src": "^/api/(.*)$", "dest": "/api/$1" },
-    { "src": "/(.*)", "dest": "/api/ssr" }
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
   ]
 }
