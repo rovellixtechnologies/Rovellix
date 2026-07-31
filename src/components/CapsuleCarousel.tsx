@@ -213,13 +213,10 @@ export function CapsuleCarousel() {
   }, []);
 
   return (
-    <div
-      className="relative max-w-none px-0"
-      style={{ width: "100vw", left: "50%", marginLeft: "-50vw" }}
-    >
+    <div className="relative w-full max-w-none">
       <div
         ref={mountRef}
-        className="absolute inset-0 -z-10 h-32 w-full overflow-hidden rounded-2xl opacity-90"
+        className="absolute inset-0 -z-10 h-36 w-full overflow-hidden rounded-2xl opacity-90 sm:h-32"
       />
 
       <div className="capsule-carousel relative overflow-hidden">

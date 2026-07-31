@@ -19,6 +19,9 @@ import {
   Monitor,
   Moon,
   Sun,
+  Menu,
+  X,
+  Palette,
 } from "lucide-react";
 import { academyCourses, departmentCourseGroups } from "@/lib/academy";
 import { makeGmailComposeLink } from "@/lib/email";
@@ -54,6 +57,7 @@ const nav = [
   { label: "Solutions", href: "#solutions" },
   { label: "Academy", href: "#academy" },
   { label: "Departments", href: "#department-courses" },
+  { label: "Creative", href: "#creative-suite" },
   { label: "Internship", href: "#internship" },
   { label: "Careers", href: "#careers" },
   { label: "Leadership", href: "#leadership" },
@@ -111,13 +115,13 @@ const founderData: Array<{
 ];
 
 function Home() {
+  const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false);
+
   return (
     <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
-      <ThemeSwitcher />
-
       {/* NAV */}
       <header className="fixed top-0 inset-x-0 z-50">
-        <div className="mx-auto mt-4 max-w-7xl px-4 pr-20 sm:pr-24">
+        <div className="mx-auto mt-4 max-w-7xl px-4 sm:px-6">
           <nav className="glass bg-white/6 backdrop-blur-3xl border-white/15 shadow-[0_22px_90px_-40px_rgba(0,0,0,0.75)] flex items-center justify-between rounded-2xl px-4 py-3 md:px-6">
             <a href="#top" className="flex items-center gap-2">
               <img src={logoAsset} alt="Rovellix" className="h-8 w-8 rounded-md bg-white p-1" />
@@ -125,6 +129,8 @@ function Home() {
                 Rovellix<span className="text-primary">.</span>
               </span>
             </a>
+
+            {/* Desktop nav */}
             <ul className="hidden items-center gap-4 lg:gap-7 md:flex">
               {nav.map((n) => (
                 <li key={n.href}>
@@ -137,15 +143,58 @@ function Home() {
                 </li>
               ))}
             </ul>
-            <a
-              href={makeGmailComposeLink("Rovellix booking request")}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-electric hidden rounded-xl px-4 py-2 text-sm font-medium md:inline-flex"
-            >
-              Book a Call
-            </a>
+
+            <div className="flex items-center gap-2">
+              <a
+                href={makeGmailComposeLink("Rovellix booking request")}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-electric hidden rounded-xl px-4 py-2 text-sm font-medium md:inline-flex"
+              >
+                Book a Call
+              </a>
+              <ThemeSwitcher />
+              <button
+                type="button"
+                onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+                className="theme-switcher-button md:hidden"
+                aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={mobileMenuOpen}
+              >
+                {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              </button>
+            </div>
           </nav>
+        </div>
+
+        {/* Mobile menu */}
+        <div
+          className={`glass md:hidden overflow-hidden border-t border-white/10 bg-white/[0.02] ${
+            mobileMenuOpen ? "max-h-72 py-4" : "max-h-0"
+          } mx-auto mt-2 max-w-7xl rounded-2xl px-4 text-sm transition-all duration-300 ease-out`}
+        >
+          <ul className="flex flex-col gap-3">
+            {nav.map((n) => (
+              <li key={n.href}>
+                <a
+                  href={n.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="block text-mist/80 transition-colors hover:text-soft"
+                >
+                  {n.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <a
+            href={makeGmailComposeLink("Rovellix booking request")}
+            target="_blank"
+            rel="noreferrer"
+            onClick={() => setMobileMenuOpen(false)}
+            className="btn-electric mt-4 inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium"
+          >
+            Book a Call
+          </a>
         </div>
       </header>
 
@@ -154,12 +203,12 @@ function Home() {
         <div className="absolute inset-0" style={{ background: "var(--gradient-hero)" }} />
         <div className="absolute inset-0 grid-bg opacity-60" />
         <HeroCanvas />
-        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center px-6 pt-28 text-center">
+        <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-7xl flex-col items-center justify-center px-4 sm:px-6 pt-20 md:pt-28 text-center">
           <div className="glass mb-6 inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs uppercase tracking-[0.2em] text-mist fade-up">
             <span className="h-1.5 w-1.5 rounded-full bg-primary shadow-[0_0_12px_var(--electric)]" />
             Rovellix Digital Ecosystem
           </div>
-          <h1 className="fade-up max-w-5xl text-balance text-5xl font-semibold leading-[1.05] md:text-7xl">
+          <h1 className="fade-up max-w-5xl text-balance text-3xl font-semibold leading-[1.05] sm:text-4xl md:text-7xl">
             <span className="text-gradient">Engineering</span> the future of
             <br className="hidden md:block" /> premium digital experiences.
           </h1>
@@ -181,13 +230,15 @@ function Home() {
               Join the Academy
             </a>
           </div>
-          <div className="fade-up mt-20 grid w-full max-w-4xl grid-cols-2 gap-6 md:grid-cols-4">
+          <div className="fade-up mt-12 grid w-full max-w-4xl grid-cols-2 gap-3 sm:gap-6 sm:py-6 md:grid-cols-4">
             {stats.map((s) => (
-              <div key={s.v} className="glass rounded-2xl px-4 py-5 text-center">
-                <div className="font-display text-2xl font-semibold text-soft md:text-3xl">
+              <div key={s.v} className="glass rounded-2xl px-3 py-4 text-center sm:px-4 sm:py-5">
+                <div className="font-display text-xl font-semibold text-soft sm:text-2xl md:text-3xl">
                   {s.k}
                 </div>
-                <div className="mt-1 text-xs uppercase tracking-widest text-mist/70">{s.v}</div>
+                <div className="mt-1 text-[10px] uppercase tracking-widest text-mist/70 sm:text-xs">
+                  {s.v}
+                </div>
               </div>
             ))}
           </div>
@@ -195,8 +246,8 @@ function Home() {
       </section>
 
       {/* ABOUT */}
-      <section id="about" className="relative py-28">
-        <div className="mx-auto max-w-7xl px-6">
+      <section id="about" className="relative py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="grid gap-12 md:grid-cols-2 md:items-center">
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-primary">About Rovellix</p>
@@ -224,8 +275,8 @@ function Home() {
               </ul>
             </div>
             <div className="relative">
-              <div className="glass tilt-card float-slow rounded-3xl p-8">
-                <div className="grid grid-cols-2 gap-4">
+              <div className="glass tilt-card float-slow rounded-3xl p-6 sm:p-8">
+                <div className="grid grid-cols-2 gap-3 sm:gap-4">
                   {[
                     { k: "Solutions", d: "Software, AI, Cloud, ERP" },
                     { k: "Academy", d: "Programming, AI, Data" },
@@ -234,9 +285,9 @@ function Home() {
                   ].map((p) => (
                     <div
                       key={p.k}
-                      className="rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+                      className="rounded-xl border border-white/10 bg-white/[0.03] p-3 sm:p-5"
                     >
-                      <div className="font-display text-lg text-soft">{p.k}</div>
+                      <div className="font-display text-sm text-soft sm:text-base">{p.k}</div>
                       <div className="mt-1 text-xs text-mist/70">{p.d}</div>
                     </div>
                   ))}
@@ -249,27 +300,27 @@ function Home() {
       </section>
 
       {/* SOLUTIONS */}
-      <section id="solutions" className="relative py-28">
-        <div className="mx-auto max-w-7xl px-6">
+      <section id="solutions" className="relative py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="Rovellix Solutions"
             title="Software that moves at the pace of your ambition."
             subtitle="From concept to scale — we design, build and operate the platforms behind modern businesses."
           />
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 sm:mt-14 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3">
             {sections.map((section) => (
               <Link
                 key={section.title}
                 to="/solutions/$slug"
                 params={{ slug: slugify(section.title) }}
-                className="glass tilt-card group flex w-full flex-col items-start rounded-2xl p-6 text-left transition hover:-translate-y-1"
+                className="glass tilt-card group flex w-full flex-col items-start rounded-2xl p-5 sm:p-6 text-left transition hover:-translate-y-1"
               >
-                <div className="mb-5 inline-flex h-12 w-12 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/30">
-                  <section.icon className="h-6 w-6" />
+                <div className="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-xl bg-primary/15 text-primary ring-1 ring-primary/30 sm:mb-5 sm:h-12 sm:w-12">
+                  <section.icon className="h-5 w-5 sm:h-6 sm:w-6" />
                 </div>
-                <h3 className="font-display text-xl text-soft">{section.title}</h3>
+                <h3 className="font-display text-lg text-soft sm:text-xl">{section.title}</h3>
                 <p className="mt-2 text-sm text-mist/75">{section.desc}</p>
-                <div className="mt-6 inline-flex items-center gap-1 text-xs text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                <div className="mt-4 sm:mt-6 inline-flex items-center gap-1 text-xs text-primary opacity-0 transition-opacity group-hover:opacity-100">
                   Open details <ArrowRight className="h-3.5 w-3.5" />
                 </div>
               </Link>
@@ -279,25 +330,25 @@ function Home() {
       </section>
 
       {/* ACADEMY */}
-      <section id="academy" className="relative pt-28 pb-10">
-        <div className="mx-auto max-w-7xl px-6">
+      <section id="academy" className="relative pt-20 sm:pt-28 pb-10">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="Rovellix Academy"
             title="Elite tech education, engineered for outcomes."
             subtitle="Cohort-based programs taught by working engineers. Build production projects, not toy demos."
           />
-          <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="mt-14 grid gap-4 sm:gap-5 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {coreAcademyCourses.map((course) => (
               <Link
                 key={course.slug}
                 to="/academy/$slug"
                 params={{ slug: course.slug }}
-                className="glass tilt-card rounded-2xl p-6 transition hover:-translate-y-1"
+                className="glass tilt-card rounded-2xl p-5 sm:p-6 transition hover:-translate-y-1"
               >
-                <GraduationCap className="mb-5 h-8 w-8 text-primary" />
-                <h3 className="mt-1 font-display text-lg text-soft">{course.title}</h3>
-                <p className="mt-3 text-sm text-mist/70">{course.summary}</p>
-                <div className="mt-6 flex items-center justify-between text-xs text-mist/70">
+                <GraduationCap className="mb-4 h-7 w-7 text-primary sm:mb-5 sm:h-8 sm:w-8" />
+                <h3 className="mt-1 font-display text-base text-soft sm:text-lg">{course.title}</h3>
+                <p className="mt-2 text-sm text-mist/70">{course.summary}</p>
+                <div className="mt-5 flex items-center justify-between text-xs text-mist/70">
                   <span>{course.weeks}</span>
                   <span className="text-primary">View track →</span>
                 </div>
@@ -308,14 +359,14 @@ function Home() {
       </section>
 
       {/* DEPARTMENT COURSES */}
-      <section id="department-courses" className="relative py-24">
-        <div className="mx-auto max-w-7xl px-6">
+      <section id="department-courses" className="relative py-16 sm:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="Department Courses"
             title="Focused courses for ECE and Agricultural Engineering."
             subtitle="Choose the course that matches your department path, then open the details view for outcomes, levels, and enrollment."
           />
-          <div className="mt-14 grid gap-8 xl:grid-cols-2">
+          <div className="mt-10 sm:mt-14 grid gap-6 xl:grid-cols-2">
             {departmentCourseGroups.map((group) => (
               <div key={group.shortName} className="glass rounded-3xl p-5 sm:p-7">
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
@@ -323,8 +374,10 @@ function Home() {
                     <div className="text-xs uppercase tracking-[0.28em] text-primary">
                       For {group.shortName}
                     </div>
-                    <h3 className="mt-3 text-2xl font-semibold text-soft">{group.department}</h3>
-                    <p className="mt-3 max-w-xl text-sm leading-6 text-mist/78">
+                    <h3 className="mt-2 text-xl font-semibold text-soft sm:text-2xl">
+                      {group.department}
+                    </h3>
+                    <p className="mt-2 max-w-xl text-sm leading-6 text-mist/78">
                       {group.description}
                     </p>
                   </div>
@@ -333,27 +386,27 @@ function Home() {
                   </div>
                 </div>
 
-                <div className="mt-7 grid gap-4 sm:grid-cols-2">
+                <div className="mt-5 sm:mt-7 grid gap-3 sm:grid-cols-2">
                   {group.courses.map((course, index) => (
                     <Link
                       key={course.slug}
                       to="/academy/$slug"
                       params={{ slug: course.slug }}
-                      className="department-course-card group relative min-h-48 rounded-2xl border border-white/10 bg-white/[0.04] p-5 transition hover:-translate-y-1"
+                      className="department-course-card group relative min-h-40 sm:min-h-48 rounded-2xl border border-white/10 bg-white/[0.04] p-4 sm:p-5 text-left transition hover:-translate-y-1"
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-primary/12 text-sm font-semibold text-primary ring-1 ring-primary/20">
+                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-primary/12 text-xs font-semibold text-primary ring-1 ring-primary/20">
                           {index + 1}
                         </span>
                         <span className="text-xs font-medium uppercase tracking-[0.2em] text-mist/65">
                           {course.weeks}
                         </span>
                       </div>
-                      <h4 className="mt-5 text-lg font-semibold leading-snug text-soft">
+                      <h4 className="mt-3 text-sm font-semibold leading-snug text-soft sm:text-base">
                         {course.title}
                       </h4>
-                      <p className="mt-3 text-sm leading-6 text-mist/72">{course.summary}</p>
-                      <div className="mt-5 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                      <p className="mt-2 text-sm leading-6 text-mist/72">{course.summary}</p>
+                      <div className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-primary">
                         Details view{" "}
                         <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                       </div>
@@ -368,25 +421,25 @@ function Home() {
 
       {/* CAPSULE CAROUSEL */}
       <section id="capsules" className="relative py-4">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto w-full max-w-7xl px-4 sm:px-6">
           <CapsuleCarousel />
         </div>
       </section>
 
       {/* INTERNSHIP */}
-      <section id="internship" className="relative pt-12 pb-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="glass relative overflow-hidden rounded-3xl p-10 md:p-16">
-            <div className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 rounded-full bg-primary/25 blur-3xl" />
-            <div className="grid gap-10 md:grid-cols-2 md:items-center">
+      <section id="internship" className="relative py-20 md:pt-12 md:pb-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="glass relative overflow-hidden rounded-3xl p-8 md:p-16">
+            <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-primary/25 blur-3xl md:h-80 md:w-80" />
+            <div className="grid gap-8 md:grid-cols-2 md:items-center">
               <div>
                 <p className="text-xs uppercase tracking-[0.3em] text-primary">
                   Internship Program
                 </p>
-                <h2 className="mt-4 text-4xl font-semibold md:text-5xl">
+                <h2 className="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">
                   Learn in the arena. <span className="text-gradient">Ship real products.</span>
                 </h2>
-                <p className="mt-5 max-w-lg text-mist/80">
+                <p className="mt-4 max-w-lg text-sm text-mist/80 sm:text-base">
                   A structured 12-week program across 5 tracks. Mentorship, live client work,
                   certification and a fast lane to Rovellix Careers.
                 </p>
@@ -394,16 +447,16 @@ function Home() {
                   href={makeGmailComposeLink("Rovellix internship inquiry")}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-electric mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium"
+                  className="btn-electric mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium"
                 >
                   Apply Now <ArrowRight className="h-4 w-4" />
                 </a>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-2 pt-4 md:pt-0">
                 {tracks.map((t) => (
                   <span
                     key={t}
-                    className="rounded-full border border-white/10 bg-white/[0.04] px-4 py-2 text-sm text-mist"
+                    className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs text-mist sm:px-4 sm:py-2 sm:text-sm"
                   >
                     {t}
                   </span>
@@ -415,14 +468,14 @@ function Home() {
       </section>
 
       {/* CAREERS */}
-      <section id="careers" className="relative py-28">
-        <div className="mx-auto max-w-7xl px-6">
+      <section id="careers" className="relative py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="Rovellix Careers"
             title="Build your career with people obsessed with craft."
             subtitle="Placement readiness, interview prep, and open roles across engineering, AI and design."
           />
-          <div className="mt-14 grid gap-5 md:grid-cols-3">
+          <div className="mt-8 sm:mt-14 grid gap-4 sm:gap-5 md:grid-cols-3">
             {[
               {
                 t: "Placement Readiness",
@@ -437,9 +490,9 @@ function Home() {
                 d: "Continuous learning stipend, mentorship and leadership tracks.",
               },
             ].map((c) => (
-              <div key={c.t} className="glass tilt-card rounded-2xl p-6">
-                <Briefcase className="mb-5 h-7 w-7 text-primary" />
-                <h3 className="font-display text-xl text-soft">{c.t}</h3>
+              <div key={c.t} className="glass tilt-card rounded-2xl p-5 sm:p-6">
+                <Briefcase className="mb-4 h-6 w-6 text-primary sm:mb-5 sm:h-7 sm:w-7" />
+                <h3 className="font-display text-lg text-soft sm:text-xl">{c.t}</h3>
                 <p className="mt-2 text-sm text-mist/75">{c.d}</p>
               </div>
             ))}
@@ -448,21 +501,21 @@ function Home() {
       </section>
 
       {/* LEADERSHIP — above contact */}
-      <section id="leadership" className="relative py-28">
-        <div className="mx-auto max-w-7xl px-6">
+      <section id="leadership" className="relative py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <SectionHeader
             eyebrow="Leadership"
             title="Founders behind the ecosystem."
             subtitle="Engineers and operators building Rovellix for the next decade of technology."
           />
-          <div className="mt-14 grid gap-8 lg:grid-cols-2">
+          <div className="mt-10 sm:mt-14 grid gap-6 lg:grid-cols-2">
             {founderData.map((p) => (
               <article
                 key={`${p.firstName}-${p.lastName}`}
                 className="founder-card glass group relative rounded-3xl p-5 sm:p-6"
               >
-                <div className="grid gap-6 sm:grid-cols-[220px_1fr] sm:items-center">
-                  <div className="founder-portrait-stage relative min-h-72 rounded-2xl">
+                <div className="grid gap-4 sm:grid-cols-[200px_1fr] sm:items-center sm:gap-6">
+                  <div className="founder-portrait-stage relative aspect-[4/5] w-full min-w-[180px] rounded-2xl">
                     <div className="founder-portrait-shadow" />
                     <img
                       src={p.img}
@@ -470,17 +523,21 @@ function Home() {
                       width={768}
                       height={960}
                       loading="lazy"
-                      className="founder-portrait h-72 w-full object-cover"
+                      className="founder-portrait h-full w-full object-cover"
                     />
-                    <div className="pointer-events-none absolute inset-x-5 bottom-4 h-16 rounded-full bg-primary/20 blur-2xl" />
+                    <div className="pointer-events-none absolute inset-x-3 bottom-2 h-12 rounded-full bg-primary/20 blur-2xl sm:inset-x-5 sm:bottom-4 sm:h-16" />
                   </div>
                   <div className="relative z-10">
                     <div className="text-xs uppercase tracking-[0.25em] text-primary">{p.role}</div>
-                    <h3 className="mt-2 font-display text-4xl text-soft">{p.firstName}</h3>
-                    <div className="mt-1 text-2xl font-medium text-mist/80">{p.lastName}</div>
-                    <div className="mt-3 text-sm text-mist/80">{p.bio}</div>
-                    <div className="mt-2 text-sm text-mist/70">{p.email}</div>
-                    <div className="mt-5 flex gap-2">
+                    <h3 className="mt-2 font-display text-3xl text-soft sm:text-4xl">
+                      {p.firstName}
+                    </h3>
+                    <div className="mt-1 text-xl font-medium text-mist/80 sm:text-2xl">
+                      {p.lastName}
+                    </div>
+                    <div className="mt-2 text-sm text-mist/80">{p.bio}</div>
+                    <div className="mt-1.5 text-sm text-mist/70">{p.email}</div>
+                    <div className="mt-4 flex gap-2">
                       <a
                         href={p.linkedin}
                         target="_blank"
@@ -511,15 +568,15 @@ function Home() {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="relative py-28">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="grid gap-10 md:grid-cols-2">
+      <section id="contact" className="relative py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="grid gap-8 md:grid-cols-2 md:gap-10">
             <div>
               <p className="text-xs uppercase tracking-[0.3em] text-primary">Contact</p>
-              <h2 className="mt-4 text-4xl font-semibold md:text-5xl">
+              <h2 className="mt-4 text-3xl font-semibold sm:text-4xl md:text-5xl">
                 Let's build something <span className="text-gradient">extraordinary.</span>
               </h2>
-              <p className="mt-5 max-w-lg text-mist/80">
+              <p className="mt-4 max-w-lg text-sm text-mist/80 sm:text-base">
                 All communications are temporarily handled through Gmail only. Use the button below
                 to open a prefilled compose message for booking, academy enrollment, or project
                 inquiry.
@@ -528,29 +585,29 @@ function Home() {
                 href={makeGmailComposeLink("Rovellix inquiry")}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-electric mt-8 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium"
+                className="btn-electric mt-6 inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-medium"
               >
                 Open Gmail <ArrowRight className="h-4 w-4" />
               </a>
-              <div className="mt-8 space-y-4 text-sm text-mist/70">
-                <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
+              <div className="mt-6 space-y-4 text-sm text-mist/70">
+                <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
                   <div className="text-xs uppercase tracking-[0.25em] text-mist">Gmail address</div>
                   <div className="mt-2 text-foreground">rovellixtechnologies@gmail.com</div>
                 </div>
-                <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5">
+                <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-4 sm:p-5">
                   <div className="text-xs uppercase tracking-[0.25em] text-mist">Location</div>
                   <div className="mt-2 text-foreground">Salem, Tamilnadu · Remote-first</div>
                 </div>
               </div>
             </div>
-            <div className="glass rounded-3xl p-8">
+            <div className="glass rounded-3xl p-6 sm:p-8">
               <div className="text-sm text-mist/80">
                 <p className="text-xs uppercase tracking-[0.3em] text-primary">Gmail Only</p>
-                <p className="mt-4">
+                <p className="mt-3 sm:mt-4 text-sm">
                   We are now temporarily handling all contact, booking, and enrollment inquiries
                   through Gmail compose links only.
                 </p>
-                <p className="mt-4">
+                <p className="mt-3 sm:mt-4">
                   Click the button and send your request with the project details, timelines, and
                   budget range.
                 </p>
@@ -560,12 +617,64 @@ function Home() {
         </div>
       </section>
 
+      {/* CREATIVE SUITE — Photo & Video Editing */}
+      <section id="creative-suite" className="relative py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <SectionHeader
+            eyebrow="Creative Services"
+            title="Empowering the entire fields of technology."
+            subtitle="From pixels to production — photo editing, video editing, graphics design and business branding, all under one roof."
+          />
+          <div className="mt-8 sm:mt-14 grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                title: "Photo Editing",
+                desc: "Professional retouching, color grading, compositing and visual storytelling for brands.",
+              },
+              {
+                title: "Video Editing",
+                desc: "Cinematic cuts, motion graphics, branded video reels and campaign content.",
+              },
+              {
+                title: "Graphics Design",
+                desc: "Logos, social assets, presentations and design systems that convert.",
+              },
+              {
+                title: "Business Branding",
+                desc: "Complete identity, positioning strategy and visual language for your brand.",
+              },
+            ].map((item) => (
+              <div
+                key={item.title}
+                className="glass tilt-card flex flex-col rounded-2xl p-5 sm:p-6 text-center transition hover:-translate-y-1"
+              >
+                <div className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-primary/15 text-primary ring-1 ring-primary/30">
+                  <Palette className="h-7 w-7" />
+                </div>
+                <h3 className="mt-4 font-display text-lg text-soft sm:text-xl">{item.title}</h3>
+                <p className="mt-2 text-sm text-mist/70">{item.desc}</p>
+                <a
+                  href="#"
+                  className="btn-electric mt-4 inline-flex items-center justify-center gap-2 rounded-xl px-6 py-3 text-sm font-medium"
+                >
+                  Contact <ArrowRight className="h-4 w-4" />
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FOOTER */}
-      <footer className="border-t border-white/10 py-10">
-        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-6 md:flex-row">
+      <footer className="border-t border-white/10 py-6 sm:py-10">
+        <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-4 sm:px-6 md:flex-row">
           <div className="flex items-center gap-2">
-            <img src={logoAsset} alt="Rovellix" className="h-7 w-7 rounded-md bg-white p-1" />
-            <span className="font-display text-sm text-mist">
+            <img
+              src={logoAsset}
+              alt="Rovellix"
+              className="h-6 w-6 rounded-md bg-white p-1 sm:h-7 sm:w-7"
+            />
+            <span className="font-display text-xs text-mist sm:text-sm">
               © {new Date().getFullYear()} Rovellix Technologies Pvt. Ltd.
             </span>
           </div>
@@ -574,10 +683,10 @@ function Home() {
               <a
                 key={i}
                 href="#"
-                className="glass inline-flex h-9 w-9 items-center justify-center rounded-lg text-mist transition-colors hover:text-primary"
+                className="glass inline-flex h-8 w-8 items-center justify-center rounded-lg text-mist transition-colors hover:text-primary"
                 aria-label="social"
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </a>
             ))}
           </div>
@@ -615,7 +724,7 @@ function ThemeSwitcher() {
   }, [theme]);
 
   return (
-    <div className="theme-switcher fixed right-4 top-4 z-[70]">
+    <div className="theme-switcher inline-flex items-center">
       {themeOptions.map((option) => {
         const Icon = option.icon;
         const isActive = theme === option.value;
@@ -650,8 +759,8 @@ function SectionHeader({
   return (
     <div className="mx-auto max-w-3xl text-center">
       <p className="text-xs uppercase tracking-[0.3em] text-primary">{eyebrow}</p>
-      <h2 className="mt-4 text-balance text-4xl font-semibold md:text-5xl">{title}</h2>
-      <p className="mt-4 text-pretty text-mist/75">{subtitle}</p>
+      <h2 className="mt-4 text-balance text-3xl font-semibold sm:text-4xl md:text-5xl">{title}</h2>
+      <p className="mt-3 sm:mt-4 text-pretty text-sm text-mist/75 sm:text-base">{subtitle}</p>
     </div>
   );
 }

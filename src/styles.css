@@ -686,3 +686,95 @@
 @utility fade-up {
   animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+
+/* Mobile fixes */
+
+@media (max-width: 639px) {
+  html {
+    font-size: 0.9rem;
+    scroll-padding-top: 4.5rem;
+  }
+
+  .glass {
+    backdrop-filter: blur(12px) saturate(130%);
+    -webkit-backdrop-filter: blur(12px) saturate(130%);
+  }
+
+  .founder-portrait {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    filter: saturate(1) contrast(1) drop-shadow(0 12px 20px oklch(0.05 0.03 265 / 0.25));
+  }
+
+  .founder-card:hover .founder-portrait,
+  .tilt-card:hover {
+    transform: none !important;
+    box-shadow: var(--shadow-elevated) !important;
+  }
+
+  .tilt-card {
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease !important;
+  }
+
+  .founder-card:hover {
+    transform: none !important;
+  }
+
+  .founder-card:hover::before {
+    opacity: 0 !important;
+  }
+
+  .hero-content {
+    padding-top: 5rem;
+  }
+
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .capsule-item {
+    min-width: 150px;
+    max-width: 190px;
+    height: 42px;
+    padding: 0 16px;
+  }
+
+  .capsule-carousel {
+    --capsule-gap: 10px;
+    padding: 6px 10px;
+  }
+}
+
+@media (max-width: 420px) {
+  html {
+    font-size: 0.85rem;
+  }
+
+  .fade-up {
+    animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+/* Prevent horizontal scroll on mobile */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Theme switcher button sizing on mobile */
+@media (max-width: 639px) {
+  .theme-switcher-button {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+/* Capsule carousel title on very small screens */
+@media (max-width: 360px) {
+  .capsule-title {
+    font-size: 13px;
+  }
+}
